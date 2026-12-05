@@ -1,0 +1,118 @@
+/* The scenery and lunar plate are independent so only the moon fades on scroll. */
+.valley,.intro-land {
+  inset:0; background:url("../public/media/highlands.webp") center 56% / cover no-repeat;
+  filter:none; opacity:1;
+}
+.land:after {background:linear-gradient(90deg,#06080a38 0%,#080a0c55 45%,transparent 72%),linear-gradient(0deg,#06070999,transparent 28%);}
+.eclipse,.intro-moon {
+  background: url("../public/media/lunar.webp") center / contain no-repeat;
+  filter:drop-shadow(0 0 1.1rem #d9e1ed28); aspect-ratio:1;
+}
+.eclipse {width:clamp(13rem,min(29vw,43vh),32rem);top:10vh;right:6vw;}
+.opening {padding-left:13vw;}
+.opening-person,.intro-person {
+  height:auto;object-fit:contain;opacity:1;filter:saturate(.55) brightness(1.16);
+  mask-image:linear-gradient(to bottom,#000 77%,transparent 100%);
+}
+.opening-person {width:min(38vw,58vh);right:19%;bottom:1%;}
+.opening h1 {width:fit-content;margin:0 0 1.6rem;font-size:clamp(3.2rem,7.7vw,8.6rem);line-height:.88;}
+.opening h1 .name-line {margin:0;animation:none;}
+.opening h1 .line-1 {margin-left:.24em;font-style:italic;color:#e1e3e5;}
+.opening h1 .line-2 {margin-left:.82em;}
+.name-line b {font-weight:400;}
+.opening-location {margin:.4rem 0 1.5rem;font-size:.84rem;}
+.opening-foot {display:grid;justify-content:start;gap:1rem;width:fit-content;}
+.opening-foot .pill {width:fit-content;}
+header {background:linear-gradient(#090b0dd9,#10111455,transparent);border:0;}
+header:after {display:none;}
+.brand {font:600 2.25rem/.85 Georgia,serif;letter-spacing:-.13em;}
+.brand i {font-weight:400;}
+.brand span {color:#b6b7ba;}
+.scene {background:linear-gradient(90deg,#090a0bc4,#101114eb 63%,#0c0d10c9);}
+.intro {width:min(68rem,93vw);height:min(38rem,84svh);border:1px solid #a2a4a74d;border-radius:1rem;}
+.intro-land {background-position:43% 62%;}
+.intro:before {background:linear-gradient(90deg,#0b0c0ed1 0%,#1213169c 38%,transparent 67%);}
+.intro-copy {width:57%;padding-left:16%;justify-content:center;}
+.intro h2 {font-size:clamp(3.2rem,min(6.4vw,10vh),6.3rem);}
+.intro-moon {position:absolute;width:min(31%,31vh);right:4%;top:7%;}
+.intro-person {width:min(44%,53vh);right:15%;bottom:-2%;}
+.intro .intro-description {max-width:35ch;color:#ececee;}
+.word {display:inline-block;}
+.portrait-frame {
+  margin:0 auto;width:min(100%,23rem);aspect-ratio:4/4.8;
+  background:radial-gradient(ellipse at 55% 70%,#212328,#070809 68%);
+  padding:.75rem;border:1px solid #a6a8a75c;box-shadow:inset 0 0 0 .3rem #08090a, 0 1rem 3rem #0006;
+  overflow:hidden;display:flex;align-items:end;transition:border-color .3s,box-shadow .3s;
+}
+.portrait-frame:hover {border-color:#d2d4d2;box-shadow:inset 0 0 0 .3rem #08090a,0 .7rem 2.6rem #bec7d425;}
+.portrait-frame img,.about .portrait-frame img {width:100%;height:100%;max-height:none;object-fit:cover;object-position:center bottom;filter:brightness(1.12) saturate(.78);}
+#journey .portrait-frame {width:min(85%,18rem);aspect-ratio:1;margin:1.6rem 0;}
+#journey .entries {align-items:start;gap:1.6rem;}
+.project-dates,.game-intro {border-left:2px solid #adb5b1;padding:.25rem 0 .25rem 1rem;color:#f2f3f2;}
+.snake-grid {outline:8px solid #383e40;border:10px solid #1f272a;margin:1.6rem .6rem;}
+@keyframes ink {from{opacity:0}to{opacity:1}}
+@keyframes approach {from{opacity:0;transform:scale(.91)}to{opacity:1;transform:scale(1)}}
+[data-motion=on] .entered .name-line b,[data-motion=on] .intro .word,
+[data-motion=on] .seen .word {animation:ink .18s var(--delay,0s) both;}
+[data-motion=on] .entered .opening-person {animation:approach .75s ease-out both;}
+[data-motion=on] .entered .opening-location,[data-motion=on] .entered .opening-foot {animation:reveal .8s 1.3s both;}
+@media (max-width:700px) {
+  .opening {padding-left:7vw;justify-content:end;padding-bottom:7vh;}
+  .opening h1 {font-size:clamp(2.9rem,10vw,4.9rem);}
+  .opening-person {width:min(55vw,35vh);right:-1%;bottom:36%;}
+  .eclipse {width:min(43vw,27vh);top:13vh;right:4%;}
+  .intro {height:min(43rem,88svh);}
+  .intro-copy {padding:1.5rem;width:100%;justify-content:end;}
+  .valley,.intro-land {background-position:13% center;}
+  .intro-copy h2 {font-size:clamp(2.75rem,10vw,4rem);}
+  .intro .intro-description {max-width:34ch;font-size:.94rem;}
+  .intro:before {background:linear-gradient(0deg,#07080aec 3%,#0c0d10ad 38%,transparent 68%);}
+  .intro-person {width:53%;right:-2%;bottom:36%;}
+  .intro-moon {width:38%;right:13%;top:5%;}
+  .portrait-frame {width:min(75vw,17rem);}
+}
+@media (max-height:540px) {
+  .intro {overflow:auto;height:94svh;}
+  .intro-copy {min-height:23rem;}
+  .intro h2 {font-size:2.5rem;}
+}
+
+/* Anchor the eyes to the lunar equator. Crop the same proportional portrait
+   on both stages, keeping the pockets inside the fully opaque area. */
+:root {
+  --hero-disc:clamp(13rem,min(29vw,43vh),32rem);
+  --hero-sky-top:1.5svh;
+}
+.intro {container-type:inline-size;}
+.eclipse {width:var(--hero-disc);top:var(--hero-sky-top);right:7vw;}
+.ridge {
+  mask-image:url("./ridge-mask.svg");mask-size:cover;mask-position:center 56%;mask-repeat:no-repeat;
+}
+@media(max-width:700px) {.ridge {mask-position:13% center;}}
+.eclipse::before,.intro-moon::before {
+  content:"";position:absolute;inset:-22%;pointer-events:none;
+  background:
+    repeating-conic-gradient(from 16deg, transparent 0deg 13deg,#08090cc4 17deg,transparent 20deg 43deg),
+    repeating-conic-gradient(from 41deg,transparent 0deg 20deg,#060709 22deg,#a2a7b26e 22.9deg,transparent 24deg 37deg);
+  mask-image:radial-gradient(closest-side,transparent 61%,#000 69%,#0008 80%,transparent 100%);
+  filter:blur(1.6px);
+}
+.opening-person,.intro-person {
+  width:var(--portrait);height:calc(var(--portrait) * 1.45);
+  object-fit:cover;object-position:center top;bottom:auto;
+  mask-image:linear-gradient(#000 0% 83%,#000d 90%,transparent 100%);
+}
+.opening-person {
+  --portrait:min(31vw,49vh);
+  right:24%;top:calc(var(--hero-sky-top) + var(--hero-disc) / 2 - var(--portrait) * .19);
+}
+.intro-person {
+  --portrait:min(35cqw,44vh);
+  right:21%;top:calc(7% + min(15.5cqw,15.5vh) - var(--portrait) * .19);
+}
+@media(max-width:700px) {
+  :root {--hero-disc:min(43vw,27vh);--hero-sky-top:9svh;}
+  .eclipse {right:4%;}
+  .opening-person {--portrait:min(46vw,30vh);right:33%;}
+  .intro-person {--portrait:min(44cqw,28vh);right:40%;top:calc(5% + 19cqw - var(--portrait) * .19);}
+}
